@@ -3,6 +3,14 @@
 All notable changes to **evalFrameworks** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Statistical Eval Utilities (`examples/offline_harness/stats.py`):** Seeded bootstrap 95% confidence intervals and paired McNemar regression significance testing.
+- **Multi-Model Leaderboard Renderer (`examples/offline_harness/leaderboard.py`):** Ranks models by zero policy violations, F1, ordered tool trajectory, and p95 latency in Markdown & JSON formats.
+- **OWASP ASI01 Red-Team Eval Suite (`examples/owasp_asi01/asi01_suite.py`):** Offline prompt-injection resistance and false-positive evaluation suite.
+- **Security & Lint CI:** Added Dependabot plus Ruff & Bandit static security workflow.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

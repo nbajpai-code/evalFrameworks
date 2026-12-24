@@ -4,9 +4,11 @@
 
 **A structured engineering handbook, comparison matrix, and enterprise governance guide for evaluating Agentic AI, LLMs, and Classical ML systems**
 
+[![CI](https://github.com/nbajpai-code/evalFrameworks/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/evalFrameworks/actions/workflows/ci.yml)
 [![Focus: Agentic & Classical ML](https://img.shields.io/badge/Focus-Agentic%20AI%20%26%20Classical%20ML-7aa2f7?style=flat-square)](AGENTIC_AND_CLASSICAL_ML_EVALS.md)
 [![Governance: MRO & HITL](https://img.shields.io/badge/Enterprise-MRO%20%26%20HITL%20Governance-bb9af7?style=flat-square)](#-enterprise-ai-governance--mro-checklist)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](#-contributing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
 </div>
 
@@ -53,6 +55,10 @@ flowchart LR
 | **[TruLens](https://github.com/truera/trulens)** | Tracing + feedback functions | RAG Triad (groundedness, relevance) and step-level agent trace inspection | ✅ |
 | **[LangSmith](https://smith.langchain.com/)** | LangChain/LangGraph traces | Production trace debugging, dataset curation, online & offline agent evals | Hosted / Freemium |
 | **[OpenAI Evals](https://github.com/openai/evals)** | Custom model benchmarks | Standardized YAML/Python evaluation suites across model versions | ✅ |
+| **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)** | Agent & safety benchmarks | UK AISI open-source framework for sandboxed agent, tool-use, and cyber/safety evals | ✅ |
+| **[Arize Phoenix](https://github.com/Arize-ai/phoenix)** | OpenTelemetry LLM tracing | Self-hostable trace inspection, span-level agent debugging, and LLM-as-a-Judge evals | ✅ |
+| **[Langfuse](https://github.com/langfuse/langfuse)** | Observability + datasets | Open-source tracing, prompt versioning, human annotation queues, and online evals | ✅ |
+| **[Braintrust](https://www.braintrust.dev/)** | CI evals + scoring UI | Side-by-side experiment diffs, prompt playgrounds, and production log-to-eval loops | Hosted / Freemium |
 
 ### 2. Classical ML & MLOps Observability
 
@@ -74,15 +80,33 @@ flowchart LR
 | **WebArena** | Browser / Web Agents | End-to-end multi-step task execution across live self-hosted web apps |
 | **GAIA** | General AI Assistants | Multi-step real-world reasoning requiring web search, code, and tool use |
 | **AgentBench** | Multi-Environment Agents | LLM-as-Agent performance across OS, DB, KG, Web, and game environments |
+| **CyberSecEval / HarmBench** | AI Security & Red-Teaming | Prompt injection, insecure code generation, jailbreak resistance, and cyber abuse risks |
 
 ---
 
 ## ⚡ Quickstart Evaluation Recipes
 
+Runnable templates live under [`examples/`](examples/) — including a **zero-API-key offline evaluation harness** tested in CI:
+
+```bash
+# Run the deterministic offline agent eval harness + release gates (no API key needed)
+python3 examples/offline_harness/eval_harness.py
+PYTHONPATH=. pytest -v
+```
+
+| Recipe | Framework | Path |
+| :--- | :--- | :--- |
+| **Offline CI Release Gates** | Pure Python + Pytest | [`examples/offline_harness/eval_harness.py`](examples/offline_harness/eval_harness.py) |
+| **Prompt & Red-Team CI** | Promptfoo | [`examples/promptfoo/promptfooconfig.yaml`](examples/promptfoo/promptfooconfig.yaml) |
+| **Groundedness & Tool Eval** | DeepEval | [`examples/deepeval/test_agent_eval.py`](examples/deepeval/test_agent_eval.py) |
+| **RAG Triad Scoring** | RAGAS | [`examples/ragas/eval_rag.py`](examples/ragas/eval_rag.py) |
+| **Sandboxed Agent Triage Eval** | UK AISI Inspect AI | [`examples/inspect_ai/soc_triage_eval.py`](examples/inspect_ai/soc_triage_eval.py) |
+
+> 🔗 **See it in action on a real multi-agent system:** Check out [`agenticSOC`](https://github.com/nbajpai-code/agenticSOC) for a LangGraph multi-agent SOC pipeline benchmarked with precision/recall/MITRE evals.
+
 ### Option A: Promptfoo CI Eval (Zero Python Boilerplate)
 ```bash
-npx promptfoo@latest init
-npx promptfoo@latest eval
+npx promptfoo@latest eval -c examples/promptfoo/promptfooconfig.yaml
 npx promptfoo@latest view
 ```
 

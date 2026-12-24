@@ -101,6 +101,8 @@ PYTHONPATH=. pytest -v
 | **Groundedness & Tool Eval** | DeepEval | [`examples/deepeval/test_agent_eval.py`](examples/deepeval/test_agent_eval.py) |
 | **RAG Triad Scoring** | RAGAS | [`examples/ragas/eval_rag.py`](examples/ragas/eval_rag.py) |
 | **Sandboxed Agent Triage Eval** | UK AISI Inspect AI | [`examples/inspect_ai/soc_triage_eval.py`](examples/inspect_ai/soc_triage_eval.py) |
+| **OTel Span Tracing & Eval** | Arize Phoenix | [`examples/phoenix/trace_eval.py`](examples/phoenix/trace_eval.py) |
+| **Trace + Online Score Logging** | Langfuse | [`examples/langfuse/trace_eval.py`](examples/langfuse/trace_eval.py) |
 
 > 🔗 **See it in action on a real multi-agent system:** Check out [`agenticSOC`](https://github.com/nbajpai-code/agenticSOC) for a LangGraph multi-agent SOC pipeline benchmarked with precision/recall/MITRE evals.
 

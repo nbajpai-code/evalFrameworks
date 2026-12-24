@@ -5,6 +5,7 @@
 **A structured engineering handbook, comparison matrix, and enterprise governance guide for evaluating Agentic AI, LLMs, and Classical ML systems**
 
 [![CI](https://github.com/nbajpai-code/evalFrameworks/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/evalFrameworks/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/nbajpai-code/evalFrameworks?style=flat-square&color=blue)](https://github.com/nbajpai-code/evalFrameworks/releases)
 [![Focus: Agentic & Classical ML](https://img.shields.io/badge/Focus-Agentic%20AI%20%26%20Classical%20ML-7aa2f7?style=flat-square)](AGENTIC_AND_CLASSICAL_ML_EVALS.md)
 [![Governance: MRO & HITL](https://img.shields.io/badge/Enterprise-MRO%20%26%20HITL%20Governance-bb9af7?style=flat-square)](#-enterprise-ai-governance--mro-checklist)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)

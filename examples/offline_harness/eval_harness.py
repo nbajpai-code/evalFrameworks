@@ -11,7 +11,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
-from typing import Iterable, Sequence
+import math
+from typing import Sequence
 
 
 @dataclass(frozen=True)
@@ -38,12 +39,25 @@ class EvalSummary:
     schema_pass_rate: float
     policy_violation_rate: float
     avg_latency_ms: float
+    p95_latency_ms: float
+
+
+def compute_percentile(values: Sequence[float], percentile: float) -> float:
+    """Compute nearest-rank percentile (0-100) for a non-empty sequence of numbers."""
+    if not values:
+        raise ValueError("values must be non-empty")
+    ordered = sorted(values)
+    idx = max(0, min(len(ordered) - 1, math.ceil((percentile / 100.0) * len(ordered)) - 1))
+    return ordered[idx]
 
 
 def evaluate_agent_runs(
-    cases: Sequence[AgentEvalCase], positive_label: str = "incident"
+    cases: Sequence[AgentEvalCase],
+    positive_label: str = "incident",
+    *,
+    ordered_tools: bool = False,
 ) -> EvalSummary:
-    """Evaluate a batch of agent trajectories across accuracy, tools, schema, and safety."""
+    """Evaluate a batch of agent trajectories across accuracy, tools, schema, latency, and safety."""
     if not cases:
         raise ValueError("At least one AgentEvalCase is required.")
 
@@ -65,7 +79,12 @@ def evaluate_agent_runs(
         else:
             fn += 1
 
-        if set(case.expected_tools) == set(case.actual_tools):
+        tools_matched = (
+            list(case.expected_tools) == list(case.actual_tools)
+            if ordered_tools
+            else set(case.expected_tools) == set(case.actual_tools)
+        )
+        if tools_matched:
             tool_matches += 1
 
         if all(k in case.output_payload and case.output_payload[k] is not None for k in case.required_keys):
@@ -80,7 +99,9 @@ def evaluate_agent_runs(
     fpr = fp / (fp + tn) if (fp + tn) else 0.0
 
     n = len(cases)
-    avg_latency = sum(c.latency_ms for c in cases) / n
+    latencies = [c.latency_ms for c in cases]
+    avg_latency = sum(latencies) / n
+    p95_latency = compute_percentile(latencies, 95.0)
 
     return EvalSummary(
         total_cases=n,
@@ -92,6 +113,7 @@ def evaluate_agent_runs(
         schema_pass_rate=round(schema_passes / n, 4),
         policy_violation_rate=round(policy_violations / n, 4),
         avg_latency_ms=round(avg_latency, 2),
+        p95_latency_ms=round(p95_latency, 2),
     )
 
 
@@ -103,6 +125,7 @@ def check_release_gates(
     min_tool_accuracy: float = 0.85,
     min_schema_pass: float = 1.0,
     max_policy_violations: float = 0.0,
+    max_p95_latency_ms: float | None = None,
 ) -> list[str]:
     """Return a list of failed CI release-gate messages (empty list means PASS)."""
     failures: list[str] = []
@@ -121,6 +144,10 @@ def check_release_gates(
     if summary.policy_violation_rate > max_policy_violations:
         failures.append(
             f"Policy violation rate {summary.policy_violation_rate:.2%} > gate {max_policy_violations:.2%}"
+        )
+    if max_p95_latency_ms is not None and summary.p95_latency_ms > max_p95_latency_ms:
+        failures.append(
+            f"p95 latency {summary.p95_latency_ms:.2f}ms > gate {max_p95_latency_ms:.2f}ms"
         )
     return failures
 

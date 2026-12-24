@@ -3,6 +3,7 @@ import pytest
 from examples.offline_harness.eval_harness import (
     AgentEvalCase,
     check_release_gates,
+    compute_percentile,
     evaluate_agent_runs,
     sample_cases,
 )
@@ -56,3 +57,33 @@ def test_release_gates_catch_regressions():
 def test_empty_cases_raises():
     with pytest.raises(ValueError):
         evaluate_agent_runs([])
+
+
+def test_ordered_vs_unordered_tool_trajectory():
+    case = AgentEvalCase(
+        case_id="traj-1",
+        expected_label="incident",
+        predicted_label="incident",
+        expected_tools=("search_sim_logs", "virustotal_lookup"),
+        actual_tools=("virustotal_lookup", "search_sim_logs"),
+        required_keys=("decision",),
+        output_payload={"decision": "incident"},
+        latency_ms=250.0,
+    )
+    unordered = evaluate_agent_runs([case], ordered_tools=False)
+    ordered = evaluate_agent_runs([case], ordered_tools=True)
+
+    assert unordered.tool_exact_match_rate == 1.0
+    assert ordered.tool_exact_match_rate == 0.0
+
+
+def test_p95_latency_metric_and_gate():
+    assert compute_percentile([100, 200, 300, 400, 1200], 95.0) == 1200
+
+    summary = evaluate_agent_runs(sample_cases())
+    assert summary.p95_latency_ms == 510.0
+    assert check_release_gates(summary, max_p95_latency_ms=600.0) == []
+
+    failures = check_release_gates(summary, max_p95_latency_ms=400.0)
+    assert len(failures) == 1
+    assert "p95 latency" in failures[0]

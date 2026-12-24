@@ -1,2 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-frameworks"
+version = "1.0.0"
+description = "AI & Agentic Evaluation Frameworks handbook, starter recipes, and zero-API-key offline CI eval harness."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Niraj Bajpai"}]
+dependencies = []
+
+[project.scripts]
+eval-harness = "examples.offline_harness.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nbajpai-code/evalFrameworks"
+Repository = "https://github.com/nbajpai-code/evalFrameworks"
+Changelog = "https://github.com/nbajpai-code/evalFrameworks/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["examples*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

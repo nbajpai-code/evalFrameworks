@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eval-frameworks"
-version = "1.0.0"
+version = "1.1.0"
 description = "AI & Agentic Evaluation Frameworks handbook, starter recipes, and zero-API-key offline CI eval harness."
 readme = "README.md"
 license = {text = "MIT"}

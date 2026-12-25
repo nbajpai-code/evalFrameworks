@@ -3,6 +3,12 @@
 All notable changes to **evalFrameworks** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-25
+
+### Added
+- **Sentence-Level Hallucination & Citation Grounding Verifier (`examples/offline_harness/grounding.py`, #24, #27):** Offline claim-to-passage faithfulness scoring, numeric verification, unsupported-claim flagging, and SHA-256 report digest.
+- **Multi-Turn Conversational Memory & Constraint Retention Grader (`examples/offline_harness/multiturn.py`, #25, #28):** Scores fact recall, negative-constraint adherence, and longitudinal memory decay slope across multi-turn agent dialogues.
+
 ## [1.4.0] - 2026-12-25
 
 ### Added

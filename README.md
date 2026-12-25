@@ -93,11 +93,25 @@ Runnable templates live under [`examples/`](examples/) — including a **zero-AP
 # Run the deterministic offline agent eval harness + release gates (no API key needed)
 python3 examples/offline_harness/eval_harness.py
 PYTHONPATH=. pytest -v
+
+# Or use the unified eval-harness CLI (zero API keys):
+python3 -m examples.offline_harness.cli rag
+python3 -m examples.offline_harness.cli trajectory
+python3 -m examples.offline_harness.cli pareto --format markdown
+python3 -m examples.offline_harness.cli judge-check
+python3 -m examples.offline_harness.cli redteam
+python3 -m examples.offline_harness.cli report --format junit
 ```
 
 | Recipe | Framework | Path |
 | :--- | :--- | :--- |
 | **Offline CI Release Gates** | Pure Python + Pytest | [`examples/offline_harness/eval_harness.py`](examples/offline_harness/eval_harness.py) |
+| **Zero-API-Key RAG Triad Evaluator** | Pure Python (stdlib) | [`examples/offline_harness/rag_eval.py`](examples/offline_harness/rag_eval.py) |
+| **Multi-Turn Trajectory & Loop Grader** | Pure Python (stdlib) | [`examples/offline_harness/trajectory.py`](examples/offline_harness/trajectory.py) |
+| **Cost-Quality-Latency Pareto & Diff** | Pure Python (stdlib) | [`examples/offline_harness/pareto.py`](examples/offline_harness/pareto.py) |
+| **LLM-as-a-Judge Calibration & Bias** | Pure Python (stdlib) | [`examples/offline_harness/judge_calibration.py`](examples/offline_harness/judge_calibration.py) |
+| **JUnit XML / SARIF 2.1.0 CI Reporters** | Pure Python (stdlib) | [`examples/offline_harness/reporters.py`](examples/offline_harness/reporters.py) |
+| **OWASP ASI01/02/03/09 Red-Team Suite** | Pure Python (stdlib) | [`examples/owasp_asi01/agentic_redteam.py`](examples/owasp_asi01/agentic_redteam.py) |
 | **Prompt & Red-Team CI** | Promptfoo | [`examples/promptfoo/promptfooconfig.yaml`](examples/promptfoo/promptfooconfig.yaml) |
 | **Groundedness & Tool Eval** | DeepEval | [`examples/deepeval/test_agent_eval.py`](examples/deepeval/test_agent_eval.py) |
 | **RAG Triad Scoring** | RAGAS | [`examples/ragas/eval_rag.py`](examples/ragas/eval_rag.py) |

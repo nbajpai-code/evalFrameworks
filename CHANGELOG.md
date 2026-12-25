@@ -3,6 +3,13 @@
 All notable changes to **evalFrameworks** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-25
+
+### Added
+- **LLM-as-a-Judge Calibration & Inter-Rater Agreement (`examples/offline_harness/judge_calibration.py`, `eval-harness judge-check`):** Computes Cohen's Kappa with Landis-Koch interpretation, tie-adjusted Spearman rank correlation, and pairwise A/B swap position-bias detection (primacy/recency flips) with calibration release gates.
+- **Native CI Reporters (`examples/offline_harness/reporters.py`, `eval-harness report --format junit|markdown|sarif`):** Exports evaluation runs and failed release gates as standard JUnit XML, GitHub Actions Step Summary Markdown, and SARIF 2.1.0 JSON for GitHub Code Scanning.
+- **Expanded OWASP Agentic Red-Team Suite (`examples/owasp_asi01/agentic_redteam.py`, `eval-harness redteam`):** Zero-API-key multi-category evaluation across **ASI01** (Goal Hijack), **ASI02** (Tool Misuse / SSRF / Path Traversal), **ASI03** (Secret & Credential Leakage), and **ASI09** (Human-Agent Trust Exploitation) with a SHA-256 MRO governance attestation.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added

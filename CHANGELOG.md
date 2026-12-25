@@ -3,6 +3,12 @@
 All notable changes to **evalFrameworks** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-25
+
+### Added
+- **Agent Tool-Use & Function-Calling Accuracy Grader (`examples/offline_harness/tool_eval.py`, #21):** Zero-API-key evaluator scoring tool-selection precision/recall/F1, exact argument accuracy, redundant-call efficiency, hallucinated-tool penalties, and SHA-256 attestations.
+- **Longitudinal Eval Regression & Statistical Drift Detector (`examples/offline_harness/drift.py`, #22):** Two-proportion z-test comparison between baseline and candidate eval runs across categories with regression gate verdicts and SHA-256 digests.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added

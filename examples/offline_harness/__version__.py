@@ -1,3 +1,3 @@
-"""Single source of truth for evalFrameworks semantic version."""
+"""Single-source version for evalFrameworks offline harness."""
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
